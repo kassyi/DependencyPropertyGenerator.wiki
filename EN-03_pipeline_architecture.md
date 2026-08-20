@@ -48,7 +48,7 @@ The pipeline executes in the following strict order:
 The incremental cache hit ratio is the most critical performance metric for an ISG. The data models (`DependencyPropertyData`, `ClassData`, `EventData`, and sub-records) enforce strict value equality semantics (such as adopting `readonly record struct` and wrapping collections with `EquatableArray<T>`) to optimize this ratio.
 
 > [!NOTE]
-> For detailed architectural constraints regarding the equality caching strategy, zero-allocation generation, and early detachment of Roslyn syntax trees, see **[05. Code synthesis and performance](./05_synthesis_and_performance.md#iv-performance-optimization-rules)**.
+> For detailed architectural constraints regarding the equality caching strategy, zero-allocation generation, and early detachment of Roslyn syntax trees, see **[05. Code synthesis and performance](EN-05_synthesis_and_performance#iv-performance-optimization-rules)**.
 
 ---
 
@@ -238,7 +238,7 @@ sequenceDiagram
 
 > [!NOTE]
 > **Consolidation of performance optimization principles**
-> For detailed prohibitions and best practices regarding early detachment of Roslyn types (Symbol/Syntax) and the zero-allocation generation phase, see **[05. Code synthesis and performance](./05_synthesis_and_performance.md#iv-performance-optimization-rules)**.
+> For detailed prohibitions and best practices regarding early detachment of Roslyn types (Symbol/Syntax) and the zero-allocation generation phase, see **[05. Code synthesis and performance](EN-05_synthesis_and_performance#iv-performance-optimization-rules)**.
 
 **Extensibility and separation of concerns**
 By isolating framework-specific mapping logic (in `DependencyPropertyDataBuilder`) from source generation logic (`SourceGenerationHelper`), the architecture ensures that parsing modifications do not affect the zero-allocation generation layer.

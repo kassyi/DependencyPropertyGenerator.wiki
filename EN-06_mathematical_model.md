@@ -97,7 +97,7 @@ To prevent this worst-case complexity from triggering on every keystroke, the ge
 
 > [!NOTE]
 > **Specific measures to prevent performance degradation**
-> For detailed rules regarding the prohibition of `ISymbol` in DTOs, strict `EquatableArray<T>` implementations, and allocation-free generation via `SourceWriter`, see **[05. Code synthesis and performance](./05_synthesis_and_performance.md#iv-performance-optimization-rules)**.
+> For detailed rules regarding the prohibition of `ISymbol` in DTOs, strict `EquatableArray<T>` implementations, and allocation-free generation via `SourceWriter`, see **[05. Code synthesis and performance](EN-05_synthesis_and_performance#iv-performance-optimization-rules)**.
 
 ---
 

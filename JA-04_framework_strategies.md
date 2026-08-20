@@ -8,7 +8,40 @@ DependencyPropertyGenerator は、単一の `[DependencyProperty]` 属性から�
 
 ---
 
-## Ⅰ. プロパティ登録 API マッピング
+## I. 統合 DTO と Strategy パターン（Write Once, Run Everywhere）
+
+本ジェネレーターの最大の価値は、「1つの `[DependencyProperty]` 属性を書くだけで、あらゆる XAML UI フレームワーク向けのネイティブコードを自動生成できる」ことにあります。このクロスプラットフォーム性は、データ抽出（解析）とコード出力（生成）を完全に分離するアーキテクチャによって実現されています。
+
+```mermaid
+flowchart TD
+    subgraph Input ["1. ユーザーコード"]
+        Code["[DependencyProperty<bool>('IsActive')]"]
+    end
+
+    subgraph Core ["2. 共通 Model (純粋な DTO)"]
+        DTO["DependencyPropertyData<br>・Name: 'IsActive'<br>・Type: 'bool'<br>・OnChanged: 'OnIsActiveChanged'"]
+    end
+
+    subgraph Strategies ["3. Framework Strategies (生成器)"]
+        WPF["WpfFrameworkGenerator ➡ WPF用コード"]
+        AVA["AvaloniaFrameworkGenerator ➡ Avalonia用コード"]
+        MAUI["MauiFrameworkGenerator ➡ MAUI用コード"]
+        WINUI["UwpFrameworkGenerator ➡ WinUI/Uno用コード"]
+    end
+
+    Input --> DTO
+    DTO --> WPF
+    DTO --> AVA
+    DTO --> MAUI
+    DTO --> WINUI
+```
+
+1. **抽出 (Model)**: Roslyn パイプラインは属性を解析し、フレームワークに依存しない純粋な値型 DTO（例: `DependencyPropertyData`）に変換します。
+2. **出力 (Strategy)**: `IFrameworkGeneratorStrategy` クラス群は共通 DTO を受け取り、ターゲットプラットフォーム固有のボイラープレートを合成します。
+
+---
+
+## Ⅱ. プロパティ登録 API マッピング
 
 ### WPF (`WpfFrameworkGenerator`)
 
@@ -67,7 +100,7 @@ UWP と Uno は `Windows.UI.Xaml.DependencyProperty` に依存するが、WinUI 
 
 > [!NOTE]
 > **3. ゼロアロケーション生成規則**
-> 文字列生成パス（`SourceWriter`）内での LINQ や不要な `string.Join` の禁止など、厳格なパフォーマンス最適化ルールについては、**[05. コード生成とパフォーマンス最適化 (Ⅳ. パフォーマンス最適化ルール)](./05_synthesis_and_performance.md#ⅳ-パフォーマンス最適化ルール)** を参照のこと。
+> 文字列生成パス（`SourceWriter`）内での LINQ や不要な `string.Join` の禁止など、厳格なパフォーマンス最適化ルールについては、**[05. コード生成とパフォーマンス最適化 (Ⅳ. パフォーマンス最適化ルール)](JA-05_synthesis_and_performance#ⅳ-パフォーマンス最適化ルール)** を参照のこと。
 
 ---
 
@@ -89,7 +122,7 @@ Roslyn パイプラインの初期化中、ジェネレーターは以下の厳�
 
 3. **未認識フレームワークのフォールバック (`Framework.None`)**
    どのフレームワークも一致しない場合、ジェネレーターは安全に `Framework.None` を割り当てる。この状態では、プラットフォーム固有の `using` インポートと登録を選択的にスキップしながら、診断 `DPG0000`（Framework is not recognized）を発行する。コンパイルの失敗を完全に防ぐために、生の属性定義のみを安全に出力する。
-   （※ `DPG0000` の発生原因とプロジェクト設定での解決手順については **[08. 診断エラーコード一覧 (DPG0000)](./08_diagnostics_reference.md#dpg0000-framework-is-not-recognized)** を参照）
+   （※ `DPG0000` の発生原因とプロジェクト設定での解決手順については **[08. 診断エラーコード一覧 (DPG0000)](JA-08_diagnostics_reference#dpg0000-framework-is-not-recognized)** を参照）
 
 ---
 

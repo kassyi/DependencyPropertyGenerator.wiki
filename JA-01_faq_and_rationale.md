@@ -30,7 +30,17 @@
 > [!NOTE]
 > トークンストリーミングの詳細なコード仕様、`SourceWriter` / `ClassScope` の実装規約、および AST Mutation 比較のマイクロベンチマーク測定結果については、**[05. コード生成とパフォーマンス最適化](JA-05_synthesis_and_performance)** を参照してください。
 
-## 2. よくある質問
+## 2. よくある質問 (FAQ)
+
+### そもそも、なぜ単一の属性で複数の UI フレームワーク（WPF, MAUI, Avalonia 等）に対応しているのですか？
+
+**「Write Once, Run on Any XAML Platform（一度書けば、どの XAML プラットフォームでも動く）」** を実現するためです。
+データ抽出フェーズを純粋な DTO に隔離し、出力をプラットフォーム固有の Strategy に委譲することで、全く同じ `[DependencyProperty]` 属性から `DependencyProperty.Register` (WPF)、`AvaloniaProperty.Register` (Avalonia)、`BindableProperty.Create` (MAUI) を自動で出し分けることができます。これにより、マルチプラットフォーム向け OSS ライブラリ作者や、フレームワーク移行中の企業チームにおける `#if` のボイラープレート地獄を解消します。
+
+### Avalonia 12.2 などで公式の Source Generator が登場した場合、本ライブラリのサポートはどうなりますか？
+
+Avalonia 12.2 で公式のジェネレーターが登場した際は、その仕様と普及状況を評価します。
+公式ジェネレーターはプラットフォーム固有の最適化に優れますが、**「WPF や MAUI とコードベースを共有するための単一属性」としての需要がある限り、本ライブラリは `AvaloniaFrameworkGenerator` を維持します**。コミュニティが完全に公式へ移行し、マルチターゲットの需要が消滅したと判断できた場合にのみ、段階的な非推奨化を検討します。
 
 ### なぜ MVVM Toolkit で見られるようなフィールド単位の属性や C# 13 の `partial property` ではなく、クラス単位の属性を採用しているのですか？
 
@@ -48,7 +58,7 @@
 ### なぜ「ゼロアロケーション」と謳っているのに、全体では 2.22 MB もアロケートされているのですか？
 
 独自に実装した AST トークン抽出から文字列組み立て、そして `SourceWriter` のバッファリングに至る内部の合成パイプラインにおけるアロケーションは厳密に 0 Bytes です。残りの 2.22 MB は、Roslyn の API 境界で発生する避けられないオーバーヘッドです。具体的には、インクリメンタルパイプラインのキャッシュオーバーヘッド、`GeneratorInitializationContext` のセットアップ、そして生成したコードをコンパイラホストに渡す際の最終的な `SourceText` 文字列のアロケーションによるものです。ジェネレーターのコアロジック自体は完全にゼロアロケーションを維持しています。
-エンドツーエンドのベンチマーク測定結果と詳細な削減比率については、**[05. コード生成とパフォーマンス最適化の Ⅵ. パフォーマンス指標](./05_synthesis_and_performance.md#ⅵ-パフォーマンス指標-performance-metrics)** を参照してください。
+エンドツーエンドのベンチマーク測定結果と詳細な削減比率については、**[05. コード生成とパフォーマンス最適化の Ⅵ. パフォーマンス指標](JA-05_synthesis_and_performance#ⅵ-パフォーマンス指標-performance-metrics)** を参照してください。
 
 ### XAML Hot Reload, Live Preview, NativeAOT は壊れませんか？
 

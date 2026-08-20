@@ -58,7 +58,7 @@ The incremental pipeline uses pure data models (DTOs) extracted from Roslyn's `S
 ### Data structure design guidelines
 
 - **Separation of concerns**: `DependencyPropertyData` contains many properties. To maintain modularity, divide it into sub-models such as component models, UI metadata, XML documentation, validation and callbacks, and property modifiers (`PropertyModifiersData`).
-- **Early primitive projection and collection equality**: To eliminate memory leaks and maximize cache hit ratios, project Roslyn type instances into primitive types or `EquatableArray<T>` rather than retaining them directly. For detailed performance rules, see **[05. Code synthesis and performance](./05_synthesis_and_performance.md#iv-performance-optimization-rules)**.
+- **Early primitive projection and collection equality**: To eliminate memory leaks and maximize cache hit ratios, project Roslyn type instances into primitive types or `EquatableArray<T>` rather than retaining them directly. For detailed performance rules, see **[05. Code synthesis and performance](EN-05_synthesis_and_performance#iv-performance-optimization-rules)**.
 
 ### Main data models (DTOs)
 

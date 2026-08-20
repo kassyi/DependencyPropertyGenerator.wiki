@@ -8,7 +8,40 @@ Use this document as the API mapping dictionary when you implement framework-spe
 
 ---
 
-## I. Property registration API mapping
+## I. Unified DTO & Strategy Architecture
+
+The core value of this generator is the ability to write a single C# syntax `[DependencyProperty]` and deploy it natively across any XAML UI framework. This "Write Once, Run Everywhere" capability is achieved by strictly separating data extraction from code emission:
+
+```mermaid
+flowchart TD
+    subgraph Input ["1. User Code"]
+        Code["[DependencyProperty<bool>('IsActive')]"]
+    end
+
+    subgraph Core ["2. Unified Model (Pure DTOs)"]
+        DTO["DependencyPropertyData<br>・Name: 'IsActive'<br>・Type: 'bool'<br>・OnChanged: 'OnIsActiveChanged'"]
+    end
+
+    subgraph Strategies ["3. Framework Strategies"]
+        WPF["WpfFrameworkGenerator ➡ WPF Code"]
+        AVA["AvaloniaFrameworkGenerator ➡ Avalonia Code"]
+        MAUI["MauiFrameworkGenerator ➡ MAUI Code"]
+        WINUI["UwpFrameworkGenerator ➡ WinUI/Uno Code"]
+    end
+
+    Input --> DTO
+    DTO --> WPF
+    DTO --> AVA
+    DTO --> MAUI
+    DTO --> WINUI
+```
+
+1. **Extraction (Model)**: The Roslyn pipeline parses attributes into pure value-type DTOs (e.g., `DependencyPropertyData`).
+2. **Emission (Strategy)**: The `IFrameworkGeneratorStrategy` classes read the unified DTOs and synthesize native boilerplate for the detected target platform.
+
+---
+
+## II. Property registration API mapping
 
 ### WPF (`WpfFrameworkGenerator`)
 
@@ -67,7 +100,7 @@ Follow these architectural principles when you add support for new UI frameworks
 
 > [!NOTE]
 > **3. Zero-allocation generation rules**
-> For strict performance optimization rules, including the prohibition of LINQ or unnecessary `string.Join` calls within string generation paths (`SourceWriter`), see **[05. Code synthesis and performance](./05_synthesis_and_performance.md#iv-performance-optimization-rules)**.
+> For strict performance optimization rules, including the prohibition of LINQ or unnecessary `string.Join` calls within string generation paths (`SourceWriter`), see **[05. Code synthesis and performance](EN-05_synthesis_and_performance#iv-performance-optimization-rules)**.
 
 ---
 
@@ -89,7 +122,7 @@ During Roslyn pipeline initialization, the generator automatically resolves the 
 
 3. **Unrecognized framework fallback (`Framework.None`)**
    If no framework matches, the generator assigns `Framework.None`. In this state, it emits the `DPG0000` (Framework is not recognized) diagnostic and skips platform-specific `using` imports and registrations. It safely emits only the raw attribute definitions to prevent compilation failure.
-   For detailed causes and project configuration remedies for `DPG0000`, see **[08. Diagnostics reference](./08_diagnostics_reference.md#dpg0000-framework-is-not-recognized)**.
+   For detailed causes and project configuration remedies for `DPG0000`, see **[08. Diagnostics reference](EN-08_diagnostics_reference#dpg0000-framework-is-not-recognized)**.
 
 ---
 
