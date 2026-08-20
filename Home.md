@@ -16,7 +16,7 @@ Please select your preferred language:
 | Chapter | English | 日本語 | Description |
 |---|---|---|---|
 | **Intro** | [Introduction](EN-intro) | [概要](JA-intro) | Overview and high-level structure |
-| **01** | [FAQ & Design Rationale](EN-01_faq_and_rationale) | [建築設計思想と FAQ](JA-01_faq_and_rationale) | Architectural philosophy, zero-allocation strategies, and common questions |
+| **01** | [FAQ & Design Rationale](EN-01_faq_and_rationale) | [設計思想と FAQ](JA-01_faq_and_rationale) | Architectural philosophy, zero-allocation strategies, and common questions |
 | **02** | [Foundation & Domain](EN-02_foundation_and_domain) | [基盤とドメイン](JA-02_foundation_and_domain) | Modular structure, ubiquitous language & DTO models |
 | **03** | [Pipeline & Architecture](EN-03_pipeline_architecture) | [パイプライン構造](JA-03_pipeline_architecture) | Incremental generator pipeline & caching strategy |
 | **04** | [Framework Strategies](EN-04_framework_strategies) | [フレームワーク別生成マッピング仕様](JA-04_framework_strategies) | Platform API mapping & generator extension guidelines |
