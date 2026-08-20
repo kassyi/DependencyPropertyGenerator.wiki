@@ -9,7 +9,7 @@
 * [[03. Pipeline Architecture|EN-03_pipeline_architecture]]
 * [[04. Framework Strategies|EN-04_framework_strategies]]
 * [[05. Synthesis & Performance|EN-05_synthesis_and_performance]]
-* [[06. Mathematical Complexity|EN-06_mathematical_model]]
+* [[06. Complexity Model|EN-06_mathematical_model]]
 * [[07. Test Specification|EN-07_test_specification]]
 * [[08. Diagnostics Reference|EN-08_diagnostics_reference]]
 

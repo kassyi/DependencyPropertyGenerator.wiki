@@ -1,4 +1,4 @@
-# 06. Mathematical performance model
+# 06. Complexity model
 
 [🇺🇸 English](EN-06_mathematical_model) | [🇯🇵 日本語](JA-06_mathematical_model) | [Introduction](EN-intro)
 
